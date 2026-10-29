@@ -1,15 +1,20 @@
 <?php
-$username = "root";
-$password = "";
-$hostname = "localhost";
-$data = "pak_gugun";
+global $koneksi, $host, $user, $pass, $db;
 
-$koneksi = mysqli_connect($hostname, $username, $password, $data);
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "pak_gugun";
 
-if ($koneksi) {
-    echo "koneksi berhasil";
+if (!isset($koneksi) || !$koneksi || !($koneksi instanceof mysqli)) {
+    $koneksi = mysqli_connect($host, $user, $pass, $db);
 }
-else{
-    echo "koneksi gagal";
+
+if (!$koneksi) {
+    die("Koneksi database gagal: " . mysqli_connect_error());
 }
+
+$GLOBALS['koneksi'] = $koneksi;
+$GLOBALS['host'] = $host;
+$GLOBALS['db'] = $db;
 ?>
